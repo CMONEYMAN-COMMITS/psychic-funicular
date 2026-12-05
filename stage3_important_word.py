@@ -12,7 +12,9 @@ Plan:
 Run it:   python stage3_important_word.py
 """
 
+from operator import index
 import random
+import string
 
 from chat_loop import run_chat
 from persona import RESPONSES, DEFAULT_RESPONSES, STOP_WORDS, RIFF_TEMPLATES
@@ -29,6 +31,7 @@ def find_important_word(words):
             return word
     return None
 
+
     # TODO 1 (VERSION 2): "first word" is not always the best word.
     #   Change the function so it returns the LONGEST word that is not a stop
     #   word. Longer words are often more specific ("homework" vs "bad").
@@ -38,10 +41,38 @@ def find_important_word(words):
     #   the word is a key in RESPONSES, +1 point per letter over 5, -1 point
     #   if it appears in the first position. Highest score wins.
 
+def clean_words(text):
+    text = text.lower()
+    for ch in string.punctuation: 
+        text = text.replace(ch, "")
+    return text.split() 
+
 
 def get_reply(user_input):
     words = clean_words(user_input)
+    best = max(words)
+    for word in words:
+        len(word)
+    return best
 
+def get_reply(user_input):
+    words = clean_words(user_input)
+    best_word = words[0]
+    highest_score = -999 
+    for word in words:
+        score = 0  
+        if word in RESPONSES:
+            score += 2
+        if len(word) > 5:
+            score += 1
+        if words.index(word) == 0:
+            score -= 1
+        if score > highest_score:
+            highest_score = score
+            best_word = word
+    return (str(best_word), "has the highest score of", str(highest_score), "points.")
+   
+    
     # Step 1: known topic?
     for word in words:
         if word in RESPONSES:
@@ -71,7 +102,10 @@ if __name__ == "__main__":
 #         boring words the bot riffs on ("Tell me more about really...").
 #
 # CHECKPOINT: type "my teacher assigned a gigantic project".
-#   Which word did your bot pick? Is that the word YOU would have picked?
+#   Which word did your bot pick? Is that the word YOU would have picked? 
+#   My bot picked the word 'teacher.' I would not have picked that word. Instead, I would've picked the word 
+#   "assigned" or "gigantic".
+
 #
 # CHALLENGE: The bot sometimes uses the same template twice in a row. Keep a
 #   variable called `last_template` and make sure the bot picks a different one.

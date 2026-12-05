@@ -11,6 +11,7 @@ Run it:   python stage4_topics_memory.py
 """
 
 import random
+import string
 
 from chat_loop import run_chat
 from persona import RESPONSES, DEFAULT_RESPONSES, RIFF_TEMPLATES, REFLECTIONS, TOPIC_GROUPS
@@ -41,10 +42,21 @@ def reflect(words):
     # TODO 1: Right now this just glues the words back together unchanged.
     #   Build a new list called `swapped`. For each word: if it is a key in
     #   REFLECTIONS, add REFLECTIONS[word]; otherwise add the word itself.
-    #   Then return " ".join(swapped).
-    return " ".join(words)
+    #   Then return " ".join(swapped)
 
+def reflect(words):
+    """Swap perspective: ['i', 'am', 'sad'] -> 'you are sad'."""
+    swapped = []
+    for word in words:
+        if word in REFLECTIONS:
+            swapped.append(REFLECTIONS[word])
+        else:
+            swapped.append(word)
+    return " ".join(swapped)
 
+def get_reply(user_input):
+    words = clean_words(user_input)
+    return reflect(words)
 # ---------------------------------------------------------------------------
 # The brain
 # ---------------------------------------------------------------------------
@@ -59,7 +71,7 @@ def get_reply(user_input):
     # TODO 2 (memory callback): every so often, bring up something from earlier.
     #   Fill in the blank so the bot picks a RANDOM old word (not just the first).
     if len(remembered) >= 3 and random.random() < 0.25:
-        old_word = remembered[0]      # <- TODO: use random.choice on remembered[:-1]
+        old_word = random.choice(remembered[:-1])  # <- TODO: use random.choice on remembered[:-1] # pick a random old word, but not the most recent one
         return f"Earlier you mentioned {old_word}. Does that connect to this?"
 
     # Topic groups first
@@ -90,8 +102,12 @@ if __name__ == "__main__":
 #
 # CHECKPOINT: type "I am nervous about the dance". Is the reply grammatical?
 #   Now type "I hate my homework". Why did you get a DIFFERENT kind of reply?
-#   (Hint: look at the ORDER of the rules in get_reply. Order matters!)
-#
+#   (Hint: look at the ORDER of the rules in get_reply. Order matters!) 
+# 
+# Yes the reply is grammatical. You get a different kind of reply because the responses 
+# for topic groups are different than the response for when the user is talking about themselves
+# 
+# 
 # THINK (this is the big idea behind word2vec): you just typed lists of words
 #   that "mean the same thing" BY HAND. What if a program could LEARN those
 #   groups by reading millions of sentences? Your teacher will discuss this.

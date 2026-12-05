@@ -12,7 +12,7 @@ Other files borrow this data with an import, like:
 # ---------------------------------------------------------------------------
 # BASICS
 # ---------------------------------------------------------------------------
-BOT_NAME = "Dr. Byte"  # TODO: rename your bot!
+BOT_NAME = "Shady"  # TODO: rename your bot!
 
 GREETING = "Hello, I am {name}. Tell me what is on your mind."
 FAREWELL = "Goodbye. It was nice talking with you."
@@ -59,6 +59,31 @@ RESPONSES = {
         "What do you like most about your friends?",
         "Do your friends feel the same way?",
     ],
+    "goals":[
+        "What goals are you working towards?",
+        "What is your most challenging goal?",
+        "Do you have any future goals?",
+    ],
+    "sneakers":[
+        "Do you collect sneakers?",
+        "What is your favorite pair of sneakers?",
+        "How many sneakers do you have?",
+    ],
+    "christmas":[
+        "What did you ask Santa for christmas?",
+        "Do you have any special plans for christmas?",
+        "What special christmas traditions do you and your family have?",
+    ], 
+    "music":[
+        "Who is your favorite artist?",
+        "What music platform do you use?",
+        "What is your favorite song?",
+    ],
+    "birthday":[
+        "When is your birthday?",
+        "What gifts did you get for your birthday?",
+        "How did you celebrate your birthday?",
+    ]
 }
 
 DEFAULT_RESPONSES = [
@@ -81,7 +106,8 @@ STOP_WORDS = {
     "am", "is", "are", "was", "were", "be", "been", "do", "does", "did",
     "have", "has", "had", "will", "would", "can", "could", "just", "very",
     "really", "not", "no", "yes", "like", "get", "got", "im", "dont", "its",
-    "what", "when", "why", "how", "who", "there", "here", "then", "than",
+    "what", "when", "why", "how", "who", "there", "here", "then", "than", "should", "shouldn't",
+    "yet", "nor", "wouldn't", "couldn't", "isn't", "won't", "aren't", "didn't",
 }
 
 RIFF_TEMPLATES = [
@@ -91,6 +117,12 @@ RIFF_TEMPLATES = [
     "What comes to mind when you think about {word}?",
     "Let's talk about {word}. What happened?",
     "Is {word} something you think about often?",
+    "Can you explain more about {word}?",
+    "Why do you like {word}?",
+    "How has {word} affected your life?",
+    "What makes {word} unique?",
+    "What makes {word} special?",
+
 ]
 
 # ---------------------------------------------------------------------------
@@ -120,4 +152,9 @@ TOPIC_GROUPS = {
     "computer": ["computer", "code", "coding", "python", "laptop", "program", "robot"],
     "food": ["food", "pizza", "hungry", "dinner", "lunch", "snack", "cooking"],
     "friends": ["friends", "friend", "buddy", "classmates"],
+    "goals":["objective", "goal", "ambition", "target", "Desire",],
+    "sneakers": ["brand", "Jordan", "Way of Wade", "Basketball", "Everyday",], 
+    "christmas":["trees", "ornaments", "lights", "Santa", "reindeer",],
+    "music":["genre", "band", "AC/DC", "Soundgarden", "album",], 
+    "birthday":["gift", "celebration", "cake", "party", "wish",]
 }

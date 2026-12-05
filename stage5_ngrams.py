@@ -23,7 +23,7 @@ from stage2_word_lists import clean_words
 from stage3_important_word import find_important_word
 from stage4_topics_memory import find_topic, get_reply as rules_reply
 
-N = 2   # TODO 3: change to 3 (trigrams). What happens to the sentences?
+N = 3  # TODO 3: change to 3 (trigrams). What happens to the sentences?
 
 
 def load_corpus(path="corpus.txt"):
@@ -71,7 +71,7 @@ def generate(model, n=2, seed=None, max_words=14):
         options = model.get(context)
         if not options:
             break
-        next_word = random.choice(options)     # TODO 1: see the challenge below
+        next_word = Counter(options).most_common(1)   # TODO 1: see the challenge below
         if next_word == "<end>":
             break
         sentence.append(next_word)
@@ -124,7 +124,8 @@ if __name__ == "__main__":
 # TODO 1 (CHALLENGE): `random.choice(options)` treats every option equally, but
 #   `options` contains repeats, so common words ARE more likely. Try picking
 #   the MOST COMMON next word every time instead (hint: Counter(options)
-#   .most_common(1)). What happens to the bot? Why is it boring now?
+#   .most_common(1)). What happens to the bot? Why is it boring now? 
+#   The bot just asks basic questions, making it boring.
 #
 # TODO 2: Open corpus.txt and ADD 20+ lines in your bot's voice (jokes, advice,
 #   catchphrases). Run it again. Your bot just learned a new personality
@@ -132,7 +133,9 @@ if __name__ == "__main__":
 #
 # TODO 3: Set N = 3. Sentences should sound more natural but repeat the
 #   corpus more. Why? (Hint: with 2 words of context, there are far fewer
-#   possible next words.)
+#   possible next words.) 
+# Because there are more possible next words, meaning that it allows for the chatbot 
+# to come up with more unique sentences. 
 #
 # THINK: What would happen if corpus.txt had 10 MILLION lines instead of 38?
 #   What if it had your whole class's chat history? What new problems appear?

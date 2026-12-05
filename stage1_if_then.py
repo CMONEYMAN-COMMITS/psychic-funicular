@@ -35,7 +35,7 @@ while True:
         print(f"{BOT_NAME}: Great! Can you explai why?")
     elif "stressed" in user_input:
         print(f"{BOT_NAME}: I'm sorry. What's on your mind?")
-    elif "Excited" in user_input or "Anxious" in user_input:
+    elif "excited" in user_input or "anxious" in user_input:
         print(f"{BOT_NAME}: Why? What's going on?")
     # TODO 2: add at least 3 more `elif` rules about topics YOU choose.
     # TODO 3: make one of your rules react to TWO different words (use `or`).
@@ -48,6 +48,6 @@ while True:
 # ---------------------------------------------------------------------------
 # Run the bot and type:   this is hard
 # Why does the bot say "Hello!"?  (Hint: what does `"hi" in "this"` give you?)
-# Write your guess here: the code registers "hi" in the word "this" as an input. Because of this, it produces the output of the input "hi"
+# Write your guess here: The code registers "hi" in the word "this" as an input. Because of this, it produces the output of the input "hi"
 #
 # We will fix this properly in Stage 2 by breaking the sentence into WORDS.
